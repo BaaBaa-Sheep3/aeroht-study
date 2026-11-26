@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小鹏汇天"旅航者"与"陆地航母"：技术可行性、应用场景与市场可行性 | 飞行汽车技术基础</title>
+<meta name="description" content="针对小鹏汇天（XPeng Aeroht）旅航者 X2、分体式飞行汽车陆地航母与 A868 的全方位调研：发展路径、系统架构、物理边界、适航监管、应用场景、市场可行性与竞品比较。">
+<style>
+  :root{
+    --navy:#16324f;
+    --navy-2:#24507d;
+    --blue:#2c6fae;
+    --orange:#e07a2f;
+    --ink:#23303f;
+    --muted:#5b6b7b;
+    --line:#d8e0e8;
+    --bg:#f6f8fa;
+    --card:#ffffff;
+    --accent-bg:#eef4f9;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:-apple-system,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.85;
+    font-size:16px;
+  }
+  .serif{font-family:"Noto Serif SC","Source Han Serif SC",Georgia,"STZhongsong","SimSun",serif;}
+
+  /* ---------- 顶部导航 ---------- */
+  header.site{
+    position:sticky;top:0;z-index:100;
+    background:var(--navy);
+    box-shadow:0 1px 6px rgba(0,0,0,.25);
+  }
+  header.site .nav-inner{
+    max-width:1080px;margin:0 auto;padding:10px 20px;
+    display:flex;align-items:center;flex-wrap:wrap;gap:6px 18px;
+  }
+  header.site .brand{
+    color:#fff;font-size:15px;font-weight:700;letter-spacing:.5px;
+    text-decoration:none;white-space:nowrap;
+  }
+  header.site .brand em{color:var(--orange);font-style:normal;}
+  header.site nav{margin-left:auto;display:flex;flex-wrap:wrap;gap:2px;}
+  header.site nav a{
+    color:#cfe0ef;text-decoration:none;font-size:13px;
+    padding:6px 10px;border-radius:6px;white-space:nowrap;
+  }
+  header.site nav a:hover{background:var(--navy-2);color:#fff;}
+
+  /* ---------- 版面 ---------- */
+  .wrap{max-width:880px;margin:0 auto;padding:0 22px;}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    background:linear-gradient(180deg,#0f2740 0%,#16324f 70%,#1d3d5f 100%);
+    color:#e9f2fa;padding:64px 0 0;
+  }
+  .hero .kicker{
+    display:inline-block;font-size:13px;letter-spacing:2px;
+    border:1px solid rgba(255,255,255,.35);border-radius:999px;
+    padding:4px 14px;color:#bfd7ec;margin-bottom:18px;
+  }
+  .hero h1{
+    font-size:clamp(26px,4.2vw,40px);line-height:1.35;color:#fff;
+    margin-bottom:14px;font-weight:700;
+  }
+  .hero .lede{
+    font-size:16px;color:#c6d9ea;max-width:760px;margin-bottom:26px;
+  }
+  .hero .meta{
+    font-size:13px;color:#9db8cf;border-top:1px solid rgba(255,255,255,.18);
+    padding:14px 0 18px;max-width:760px;
+  }
+  .hero-figure{margin:26px 0 0;}
+  .hero-figure img{
+    width:100%;display:block;border-radius:10px 10px 0 0;
+    box-shadow:0 10px 30px rgba(0,0,0,.35);
+  }
+  .hero-figure figcaption,.hero-figure .cap{
+    background:rgba(9,26,41,.85);color:#a8c2d8;font-size:12.5px;
+    padding:10px 16px;border-radius:0 0 10px 10px;line-height:1.7;
+  }
+
+  /* ---------- 统计卡 ---------- */
+  .stats{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:14px;
+    margin:34px 0 8px;
+  }
+  .stat{
+    background:var(--card);border:1px solid var(--line);border-radius:10px;
+    padding:18px 16px;text-align:center;box-shadow:0 2px 6px rgba(22,50,79,.06);
+  }
+  .stat .num{font-size:clamp(22px,3vw,30px);font-weight:800;color:var(--navy);line-height:1.2;}
+  .stat .num small{font-size:14px;font-weight:600;color:var(--blue);}
+  .stat .lab{font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.5;}
+
+  /* ---------- 目录 ---------- */
+  .toc{
+    background:var(--card);border:1px solid var(--line);border-radius:10px;
+    padding:22px 26px;margin:40px 0 10px;
+  }
+  .toc h2{font-size:16px;color:var(--navy);margin-bottom:12px;}
+  .toc ol{margin-left:20px;columns:2;column-gap:30px;}
+  .toc li{font-size:14px;padding:3px 0;break-inside:avoid;}
+  .toc a{color:var(--blue);text-decoration:none;}
+  .toc a:hover{color:var(--orange);}
+
+  /* ---------- 章节 ---------- */
+  section.chapter{margin:58px 0;}
+  section.chapter > h2{
+    font-size:clamp(21px,2.6vw,27px);color:var(--navy);
+    padding-left:14px;border-left:5px solid var(--orange);
+    margin-bottom:8px;line-height:1.4;
+  }
+  section.chapter > .sub{
+    font-size:12.5px;color:var(--muted);margin:0 0 22px 19px;letter-spacing:.4px;
+  }
+  section.chapter h3{
+    font-size:18.5px;color:var(--navy-2);margin:30px 0 12px;
+  }
+  section.chapter h4{font-size:16px;color:var(--navy-2);margin:20px 0 8px;}
+  section.chapter p{margin:12px 0;text-align:justify;}
+  section.chapter p.intro{color:var(--muted);}
+  section.chapter ul.plain{margin:12px 0 12px 22px;}
+  section.chapter ul.plain li{margin:6px 0;}
+  .note{
+    background:#fdf6ef;border-left:4px solid var(--orange);border-radius:6px;
+    padding:12px 16px;font-size:14px;color:#5f4a30;margin:16px 0;
+  }
+  .note b{color:#8a5a1d;}
+  .formula{
+    background:var(--accent-bg);border:1px dashed #b9cede;border-radius:8px;
+    padding:12px 16px;font-size:15px;margin:14px 0;text-align:center;
+    font-family:Georgia,"Times New Roman",serif;
+  }
+
+  /* ---------- 表格 ---------- */
+  .tblwrap{overflow-x:auto;margin:18px 0;}
+  table.data{
+    width:100%;border-collapse:collapse;background:#fff;font-size:14px;
+    border:1px solid var(--line);
+  }
+  table.data th{
+    background:var(--navy);color:#fff;padding:10px 12px;text-align:left;
+    font-weight:600;white-space:nowrap;
+  }
+  table.data td{
+    padding:10px 12px;border:1px solid var(--line);vertical-align:top;
+  }
+  table.data tr:nth-child(even) td{background:#f4f8fb;}
+  table.data td.y{color:#1e7d43;font-weight:600;}
+  table.data td.n{color:#b4462e;font-weight:600;}
+  table.data td.m{color:#a06a12;font-weight:600;}
+
+  /* ---------- 时间线 ---------- */
+  .timeline{list-style:none;margin:20px 0;padding-left:10px;}
+  .timeline li{
+    position:relative;padding:0 0 26px 34px;
+    border-left:2px solid #c4d3e0;margin-left:12px;
+  }
+  .timeline li:last-child{padding-bottom:4px;}
+  .timeline li::before{
+    content:"";position:absolute;left:-9px;top:4px;
+    width:14px;height:14px;border-radius:50%;
+    background:var(--orange);border:3px solid #fff;
+    box-shadow:0 0 0 2px #c4d3e0;
+  }
+  .timeline .t{font-weight:800;color:var(--navy);font-size:15px;}
+  .timeline .d{font-size:14px;color:var(--ink);margin-top:2px;}
+
+  /* ---------- 引用 ---------- */
+  sup.cite{font-size:11px;color:var(--blue);margin-left:1px;}
+  sup.cite a{color:inherit;text-decoration:none;}
+  sup.cite a:hover{color:var(--orange);}
+
+  /* ---------- 架构 SVG ---------- */
+  .arch{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;margin:18px 0;}
+  .arch figcaption,.arch .cap{font-size:12.5px;color:var(--muted);margin-top:10px;line-height:1.7;text-align:center;}
+
+  /* ---------- 能力层级等卡片组 ---------- */
+  .gates{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0;}
+  .gate{
+    background:var(--card);border:1px solid var(--line);border-radius:10px;
+    padding:14px;font-size:13.5px;line-height:1.7;
+  }
+  .gate .g-title{font-weight:800;color:var(--navy);margin-bottom:6px;font-size:14px;}
+  .gate .g-num{
+    display:inline-block;background:var(--orange);color:#fff;border-radius:6px;
+    padding:1px 8px;font-size:11.5px;margin-bottom:8px;font-weight:700;
+  }
+
+  /* ---------- 参考文献 ---------- */
+  ol.refs{margin:14px 0 0 22px;}
+  ol.refs li{
+    font-size:13.5px;margin:8px 0;line-height:1.7;break-inside:avoid;
+  }
+  ol.refs a{color:var(--blue);text-decoration:none;word-break:break-all;}
+  ol.refs a:hover{color:var(--orange);}
+  ol.refs .src{color:var(--muted);}
+
+  /* ---------- 页脚 ---------- */
+  footer.site{
+    background:var(--navy);color:#9db8cf;margin-top:70px;
+    padding:26px 0;font-size:13px;text-align:center;
+  }
+  footer.site a{color:#cfe0ef;}
+
+  @media (max-width:840px){
+    .stats{grid-template-columns:repeat(2,1fr);}
+    .gates{grid-template-columns:repeat(2,1fr);}
+    .toc ol{columns:1;}
+    header.site nav{margin-left:0;}
+  }
+  @media print{
+    header.site{position:static;}
+    .hero{background:#16324f!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    section.chapter{page-break-inside:avoid;}
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="nav-inner">
+    <a class="brand" href="#top">飞行汽车技术基础 · <em>调研报告</em></a>
+    <nav>
+      <a href="#method">方法</a>
+      <a href="#path">发展</a>
+      <a href="#product">产品</a>
+      <a href="#technology">技术</a>
+      <a href="#flight">边界</a>
+      <a href="#safety">适航</a>
+      <a href="#scenarios">场景</a>
+      <a href="#market">市场</a>
+      <a href="#comparison">竞品</a>
+      <a href="#roadmap">路线</a>
+      <a href="#references">参考文献</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <div class="wrap">
+    <span class="kicker">飞行汽车技术基础 · 全方位调研</span>
+    <h1 class="serif">小鹏汇天"旅航者"与"陆地航母"：<br>技术可行性、应用场景与市场可行性</h1>
+    <p class="lede">
+      它不是一台会飞的超跑，也不是一架等待 FAA 认证的空中出租车。真正值得研究的是：分体式构型、六桨六轴双涵道分布式电推进、"母舰 + 飞行体"的补给逻辑，以及中国低空经济的政策与适航体系，如何共同定义"个人低空飞行体验"这一新的产品类别。
+    </p>
+    <div class="meta">
+      调研对象：小鹏汇天（XPeng Aeroht）旅航者 X2 · 陆地航母（飞行体 X3-F）· A868 ｜
+      证据截止：2026-11-25 ｜ 版本：1.0
+      <!-- 提交前请将下一行替换为你的姓名与学号 -->
+      <br>作者：＿＿＿＿＿＿（学号：＿＿＿＿＿＿）
+    </div>
+    <figure class="hero-figure">
+      <img src="assets/hero-concept.png" alt="分体式飞行汽车概念示意图">
+      <div class="cap">
+        题图为 AI 生成概念示意图，仅用于传达"陆行母舰 + 可分离飞行体"的产品类别意象，非官方产品图片，不构型、不代表小鹏汇天任何产品的实际参数。研究对象的实际构型与参数以正文第 04、05 章及官方披露为准。
+      </div>
+    </figure>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="stats">
+    <div class="stat">
+      <div class="num">7000<small> 台</small></div>
+      <div class="lab">"陆地航母"全球订单（截至 2026.4）<sup class="cite"><a href="#ref2">[2]</a></sup></div>
+    </div>
+    <div class="stat">
+      <div class="num">200<small> 万元</small></div>
+      <div class="lab">预售价格上限（2024.10 公布）<sup class="cite"><a href="#ref5">[5]</a></sup></div>
+    </div>
+    <div class="stat">
+      <div class="num">1<small> 万台/年</small></div>
+      <div class="lab">广州黄埔飞行汽车智造基地规划产能<sup class="cite"><a href="#ref4">[4]</a></sup></div>
+    </div>
+    <div class="stat">
+      <div class="num">7.5<small> 亿美元</small></div>
+      <div class="lab">累计融资（2025.7 B 轮后）<sup class="cite"><a href="#ref9">[9]</a></sup></div>
+    </div>
+  </div>
+
+  <div class="toc">
+    <h2>目录</h2>
+    <ol>
+      <li><a href="#summary">执行摘要</a></li>
+      <li><a href="#method">01 研究设计与证据边界</a></li>
+      <li><a href="#path">02 发展路径：从东莞作坊到量产工厂</a></li>
+      <li><a href="#product">03 产品定义：三代产品，三个不同问题</a></li>
+      <li><a href="#technology">04 系统架构与关键技术</a></li>
+      <li><a href="#flight">05 多旋翼电推进的物理边界</a></li>
+      <li><a href="#safety">06 安全、适航与监管路径</a></li>
+      <li><a href="#scenarios">07 应用场景</a></li>
+      <li><a href="#market">08 市场可行性</a></li>
+      <li><a href="#comparison">09 与 eVTOL 和飞行汽车竞品的横向比较</a></li>
+      <li><a href="#roadmap">10 从订单走向运营：Go/No-Go 判据</a></li>
+      <li><a href="#teaching">11 课程延伸</a></li>
+      <li><a href="#references">参考文献</a></li>
+    </ol>
+  </div>
+
+  <!-- ==================== 执行摘要 ==================== -->
+  <section class="chapter" id="summary">
+    <h2 class="serif">执行摘要</h2>
+    <p class="sub">Executive Summary</p>
+    <ol style="margin-left:22px;">
+      <li style="margin:10px 0;"><b>小鹏汇天是中国低空经济中"个人用户体验"路线的代表企业</b>：其分体式飞行汽车"陆地航母"由六轮陆行母舰与双座六桨六轴双涵道飞行体（X3-F）组成，陆行体搭载 800V 碳化硅增程平台，满油满电可支持飞行体最多 6 次飞行，5 分钟内一键分离/组合<sup class="cite"><a href="#ref2">[2]</a></sup><sup class="cite"><a href="#ref14">[14]</a></sup>。它与亿航（无人驾驶载人运营）、Joby（航空器认证路线）构成三种完全不同的产品逻辑。</li>
+      <li style="margin:10px 0;"><b>订单不是交付，交付不是运营。</b>截至 2026 年 4 月，"陆地航母"订单超 7000 台<sup class="cite"><a href="#ref2">[2]</a></sup>；2025 年 11 月首台飞行器试产下线，2026 年进入量产交付阶段，规划年产能 1 万台、约每 30 分钟下线一台飞行器<sup class="cite"><a href="#ref10">[10]</a></sup><sup class="cite"><a href="#ref29">[29]</a></sup>。但飞行体的型号合格证（TC）2024 年 3 月才获受理、生产许可证（PC）2025 年 5 月受理，截至 2026 年 10 月仍处审定试飞阶段，尚未取得 TC<sup class="cite"><a href="#ref14">[14]</a></sup><sup class="cite"><a href="#ref16">[16]</a></sup>——规模化交付的合法性闸门仍在审定之中。</li>
+      <li style="margin:10px 0;"><b>技术可行性与运营可行性必须分层。</b>多旋翼悬停能耗随起飞重量增长，双座电推进平台的续航天然受电池能量密度约束（旅航者 X2 续航 35 分钟、最大飞行速度 130 km/h<sup class="cite"><a href="#ref7">[7]</a></sup>）；"陆地航母"用增程底盘+多次补能绕开单次续航限制，代价是依赖"飞行营地"这一受控场景——这正是其"先当体验玩具、再当交通工具"的商业现实<sup class="cite"><a href="#ref26">[26]</a></sup>。</li>
+      <li style="margin:10px 0;"><b>市场可行性当前建立在"个人娱乐飞行体验"而非城市通勤之上</b>：预售上限 200 万元<sup class="cite"><a href="#ref5">[5]</a></sup>、规划 200+ 飞行营地承接体验与培训<sup class="cite"><a href="#ref26">[26]</a></sup><sup class="cite"><a href="#ref15">[15]</a></sup>。低空经济 2025 年约 1.5 万亿元的市场规模<sup class="cite"><a href="#ref12">[12]</a></sup>是宏观口径，不能直接折算为单款产品的可服务市场；更严格的分析必须拆解为"可支付人群 × 飞行权限 × 营地可达性"三层漏斗。</li>
+      <li style="margin:10px 0;"><b>资本与监管正在同时收紧与加速。</b>小鹏汇天累计融资超 7.5 亿美元<sup class="cite"><a href="#ref9">[9]</a></sup>、2026 年初被曝聘摩根大通与摩根士丹利筹备港股 IPO<sup class="cite"><a href="#ref10">[10]</a></sup>；同期全球范围内截至 2026 年 11 月真正完成载人合法商业运营闭环的 eVTOL 仅亿航 EH216-S 一家（"适航四证"）<sup class="cite"><a href="#ref20">[20]</a></sup><sup class="cite"><a href="#ref19">[19]</a></sup>。行业整体仍处于"演示可行、工程化部分验证、运输化刚刚起步"阶段。</li>
+      <li style="margin:10px 0;"><b>对本作业最重要的方法论启示</b>：面对"7000 台订单"这类高传播度数字，研究必须回到证据表——区分"官方披露/第三方报道/本文估算"，区分"订单/交付/运营/盈利"四级漏斗，区分"技术演示/审定证据/运营许可"三类证明。订单可以是需求信号，但不能被当作收入、运力或社会价值的证明。</li>
+    </ol>
+  </section>
+
+  <!-- ==================== 01 研究设计 ==================== -->
+  <section class="chapter" id="method">
+    <h2 class="serif">01 研究设计与证据边界</h2>
+    <p class="sub">Research Design and Evidence Boundary</p>
+    <p class="intro">本文采用"系统综述式案例评估"方法：问题界定 → 检索协议 → 来源分级 → 证据矩阵 → 工程评估 → 敏感性分析。研究对象限定为小鹏汇天公司及其三条产品线（旅航者 X2、陆地航母 X3/X3-F、A868），重点分析分体式"陆地航母"；时间范围为 2013 年公司前身创立至 2026 年 11 月 25 日。</p>
+    <p>检索覆盖：小鹏汇天与小鹏汽车官方新闻稿及官网、民航局与监管相关报道、上市公司财报披露（亿航智能）、主流财经与产业媒体（东方财富、证券时报、澎湃、同花顺等）、百度百科企业词条（仅作交叉核验）、课程参考案例<sup class="cite"><a href="#ref33">[33]</a></sup>。本作业为单人课程调研，不具备正式系统综述的多评审员条件，结论以"可审计性"优先：每个关键数字均标注来源与日期，每个推论均给出前提。</p>
+    <p>最关键的证据边界有三条。第一，<b>订单数据来自企业披露与媒体转引，无法独立核验付款结构与退款条款</b>，因此本文将其归为"需求信号"而非"可确认收入"。第二，<b>飞行体 X3-F 截至 2026 年 10 月仍处于审定试飞阶段，尚未取得型号合格证</b><sup class="cite"><a href="#ref16">[16]</a></sup>，因此任何"已合法载人运营"的说法都不成立；2022 年迪拜首飞、2024 年载人试飞均属特许/试验性质。第三，<b>本文的全部性能估算（悬停功率、电池需求、市场规模量级）均为教学用数量级判断</b>，不冒充官方数据。</p>
+
+    <div class="tblwrap">
+    <table class="data">
+      <tr><th>来源类别</th><th>检索策略</th><th>用途</th></tr>
+      <tr><td>企业官方</td><td>小鹏汇天官方新闻稿；小鹏汽车官网；广州车展/珠海航展发布</td><td>确认产品定义、参数口径、订单与量产节点</td></tr>
+      <tr><td>监管与行业</td><td>民航中南局特许飞行证；TC/PC 受理报道；亿航"适航四证"参照</td><td>建立适航与运行约束的证据链</td></tr>
+      <tr><td>财经媒体</td><td>"小鹏汇天 融资/IPO"；"低空经济 市场规模"；"陆地航母 订单"</td><td>交叉核验资本与市场数据</td></tr>
+      <tr><td>竞品对照</td><td>亿航 EH216-S；Joby/Archer/Vertical；Alef；沃飞、峰飞、华羽先翔</td><td>比较产品类别与认证路径</td></tr>
+    </table>
+    </div>
+
+    <div class="note">
+      <b>证据分级规则：</b>官方披露只证明企业提出某项指标或完成某项演示；第三方报道用于交叉核验与确定日期锚点；监管机构文件与规章条款用于解释合规路径；本文计算只用于建立数量级判断。四类证据不互相冒充。
+    </div>
+  </section>
+
+  <!-- ==================== 02 发展路径 ==================== -->
+  <section class="chapter" id="path">
+    <h2 class="serif">02 发展路径：从东莞作坊到量产工厂</h2>
+    <p class="sub">Development Path: From Dongguan Workshop to Mass-Production Plant</p>
+    <p>小鹏汇天的历史比"小鹏"两个字更早。创始人赵德力 2013 年在东莞创立汇天科技，长期从事载人飞行器研发<sup class="cite"><a href="#ref34">[34]</a></sup>；2020 年获小鹏汽车董事长何小鹏投资并控股，升级为广东汇天航空航天科技有限公司，总部位于广州<sup class="cite"><a href="#ref3">[3]</a></sup>。这条"先有飞行器公司、后有车企注资"的路径，与多数从汽车公司内部孵化低空业务的同行不同，也部分解释了其工程文化中"先解决飞起来、再解决规模造"的排序。</p>
+
+    <ul class="timeline">
+      <li><span class="t">2013</span><div class="d">赵德力创立东莞市汇天科技有限公司（小鹏汇天前身）<sup class="cite"><a href="#ref34">[34]</a></sup></div></li>
+      <li><span class="t">2020</span><div class="d">获何小鹏与小鹏汽车投资控股，成立广东汇天航空航天科技有限公司<sup class="cite"><a href="#ref3">[3]</a></sup></div></li>
+      <li><span class="t">2021</span><div class="d">完成超 5 亿美元 A 轮融资（亚洲低空领域当时最大单笔）；携飞行汽车首次亮相欧洲飞行器展<sup class="cite"><a href="#ref13">[13]</a></sup></div></li>
+      <li><span class="t">2022.09—10</span><div class="d">旅航者 X2 赴迪拜通过特定运行风险评估，获迪拜民航局特许飞行许可；10 月 10 日在 SkyDive Dubai 完成海外公开首飞（无人驾驶方式）<sup class="cite"><a href="#ref6">[6]</a></sup><sup class="cite"><a href="#ref8">[8]</a></sup></div></li>
+      <li><span class="t">2023.01</span><div class="d">X2 获中国民航中南地区管理局特许飞行证，成为国内首款获批的有人驾驶 eVTOL（依据 CCAR-21 审定）<sup class="cite"><a href="#ref1">[1]</a></sup></div></li>
+      <li><span class="t">2023.06—08</span><div class="d">X2 飞越黄河；自研航姿基准系统适航取证申请获受理<sup class="cite"><a href="#ref3">[3]</a></sup></div></li>
+      <li><span class="t">2024.03</span><div class="d">"陆地航母"飞行体 X3-F 型号合格证（TC）申请获中国民航局受理<sup class="cite"><a href="#ref14">[14]</a></sup></div></li>
+      <li><span class="t">2024.09—10</span><div class="d">陆地航母实车首次公开亮相试飞；10 月 21 日飞行体完成首次载人试飞（创始人赵德力亲自驾驶）；公布 2024 年底启动预售、售价不超过 200 万元<sup class="cite"><a href="#ref27">[27]</a></sup><sup class="cite"><a href="#ref5">[5]</a></sup></div></li>
+      <li><span class="t">2024.10—11</span><div class="d">广州黄埔飞行汽车智造基地动工（规划年产 1 万台）；11 月 12 日陆地航母在珠海航展完成全球首次公开飞行，演示低空直线加速、螺旋上升、匀速降高、精准降落四个科目，全程自动驾驶<sup class="cite"><a href="#ref4">[4]</a></sup></div></li>
+      <li><span class="t">2025.05</span><div class="d">X3-F 生产许可证（PC）申请获受理<sup class="cite"><a href="#ref14">[14]</a></sup></div></li>
+      <li><span class="t">2025.07</span><div class="d">完成 2.5 亿美元 B 轮融资，累计融资超 7.5 亿美元；同期 2025 上半年国内低空经济融资近 100 起、总额超 75 亿元<sup class="cite"><a href="#ref9">[9]</a></sup></div></li>
+      <li><span class="t">2025.11</span><div class="d">量产工厂首台飞行器试产下线；A868 高效通航产品线首次起降试飞<sup class="cite"><a href="#ref2">[2]</a></sup><sup class="cite"><a href="#ref14">[14]</a></sup></div></li>
+      <li><span class="t">2026.01</span><div class="d">被曝聘摩根大通、摩根士丹利筹备港股 IPO<sup class="cite"><a href="#ref10">[10]</a></sup></div></li>
+      <li><span class="t">2026.03—08</span><div class="d">飞行器批量试产下线并多机试飞；黄埔工厂 8 月下线第 1000 套电推进单元；何小鹏在品牌日重申年内量产交付<sup class="cite"><a href="#ref2">[2]</a></sup><sup class="cite"><a href="#ref32">[32]</a></sup></div></li>
+      <li><span class="t">2026.10—11</span><div class="d">陆地航母飞行器交付阿联酋（10 月 20 日）；亮相葡萄牙 Web Summit 展示补能与收纳流程；A868 完成倾转过渡试飞；截至 11 月 X3-F 的 TC 仍在审定试飞中<sup class="cite"><a href="#ref2">[2]</a></sup><sup class="cite"><a href="#ref16">[16]</a></sup><sup class="cite"><a href="#ref32">[32]</a></sup></div></li>
+    </ul>
+
+    <p>这条时间线显示的规律是：<b>认证节拍（2024.3 受理 TC → 2025.5 受理 PC → 2026 审定试飞）落后于制造节拍（2024.10 动工 → 2025.11 试产 → 2026 量产交付）约一到两个身位</b>。从首飞到量产交付只用了约两年<sup class="cite"><a href="#ref29">[29]</a></sup>，这种"制造先行"的打法可以最快把产能与订单变成资本叙事，但也意味着"能造"与"能合法交付并运营"之间存在明显的监管时差——这正是第 06 章的分析重点。</p>
+  </section>
+
+  <!-- ==================== 03 产品定义 ==================== -->
+  <section class="chapter" id="product">
+    <h2 class="serif">03 产品定义：三代产品，三个不同问题</h2>
+    <p class="sub">Product Definition: Three Generations, Three Different Questions</p>
+    <p>小鹏汇天目前并行三条产品线，共享"飞行汽车"标签，却回答三个完全不同的问题：X2 是<b>技术验证平台</b>（证明多旋翼载人 eVTOL 在特许条件下能安全飞行）；陆地航母是<b>个人低空体验产品</b>（把飞行器变成高净值个人"开得走、飞得起来"的玩具）；A868 是<b>城际高效通航的未来产品</b>（六座倾转旋翼、续航 500 公里级）。把三者混为一谈，会严重误判其技术成熟度与市场阶段。</p>
+
+    <div class="tblwrap">
+    <table class="data">
+      <tr><th>产品</th><th>构型类别</th><th>座位/吨位</th><th>关键公开参数</th><th>证据状态（2026.11）</th></tr>
+      <tr>
+        <td><b>旅航者 X2</b><br>（第五代，2021 亮相）</td>
+        <td>全电多旋翼 eVTOL（公开影像显示八具旋翼），封闭座舱，全碳纤维机身，机臂可折叠</td>
+        <td>2 人</td>
+        <td>空机含电池 560 kg，最大载重 200 kg；续航 35 分钟；最大飞行速度 130 km/h；设计飞行高度 1000 m 以下；自主路径规划、百公里双向实时通信<sup class="cite"><a href="#ref7">[7]</a></sup><sup class="cite"><a href="#ref28">[28]</a></sup></td>
+        <td class="m">特许飞行证（2023.1，国内首个有人驾驶 eVTOL）；未申请/未取得 TC</td>
+      </tr>
+      <tr>
+        <td><b>陆地航母</b><br>（飞行体 X3-F，2024 亮相）</td>
+        <td>分体式：三轴六轮增程陆行体（母舰）+ 双座六桨六轴双涵道全电飞行体；一键 5 分钟自动分离/组合</td>
+        <td>飞行体 2 人</td>
+        <td>陆行体 800V 碳化硅平台、综合续驶超 1000 km；满油满电支持飞行体最多 6 次飞行；预售价格不超过 200 万元<sup class="cite"><a href="#ref2">[2]</a></sup><sup class="cite"><a href="#ref5">[5]</a></sup></td>
+        <td class="m">TC（2024.3）与 PC（2025.5）均已受理；审定试飞进行中，尚未取证；订单超 7000 台；已向阿联酋交付飞行器</td>
+      </tr>
+      <tr>
+        <td><b>A868</b><br>（规划产品）</td>
+        <td>六旋翼全倾转固定翼（倾转旋翼）</td>
+        <td>6 人（2+2+2），整机 2.4 吨</td>
+        <td>设计续航超 500 km，最大航速超 360 km/h；定位多人中长途商务出行<sup class="cite"><a href="#ref14">[14]</a></sup><sup class="cite"><a href="#ref16">[16]</a></sup></td>
+        <td class="n">尚未受理 TC；2025.11 首次起降试飞，2026.11 完成倾转过渡试飞；预计 3—5 年内推出</td>
+      </tr>
+    </table>
+    </div>
+
+    <p>对产品定义而言，"分体式"是陆地航母最重要的架构决策：它把<b>道路行驶合法性问题（陆行体按汽车工程开发，走车辆公告）与航空器适航问题（飞行体单独走 eVTOL 适航审定）拆开</b>，同时用母舰的增程补能缓解多旋翼的续航短板。代价则是：用户得到的不是"一辆会飞的车"，而是"一套需要 5 分钟分离组合、在营地或特定空域内使用的双机系统"——产品体验从"交通工具"位移到了"体验设备+接驳平台"。</p>
+    <p>高额定金与 200 万元上限定价同样是需求筛选机制：它筛出的不是通勤刚需用户，而是高支付意愿的尝鲜者与营地/运营类客户。公开报道显示订单结构中包含相当比例的营地与运营采购意向<sup class="cite"><a href="#ref15">[15]</a></sup>，因此"7000 台订单"不应全部理解为个人消费者行为。</p>
+  </section>
+
+  <!-- ==================== 04 系统架构与关键技术 ==================== -->
+  <section class="chapter" id="technology">
+    <h2 class="serif">04 系统架构与关键技术</h2>
+    <p class="sub">Architecture and Technology: Packaging an eVTOL into a Road Ecosystem</p>
+    <p>陆地航母真正的工程难点不是"让飞行体飞起来"——多旋翼 eVTOL 的悬停控制已被行业反复演示——而是三件事：<b>（1）把飞行体做成可收纳、可快速分离组合的载荷；（2）把补能责任交给一辆合规的道路车辆；（3）让两者作为一个系统在营地场景中可重复运行。</b>下面按系统域拆解。</p>
+
+    <figure class="arch">
+      <svg viewBox="0 0 860 470" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;" role="img" aria-label="陆地航母系统架构示意图">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#5b6b7b"/>
+          </marker>
+        </defs>
+        <style>
+          .bx{fill:#eef4f9;stroke:#24507d;stroke-width:1.6;rx:8;}
+          .bxt{fill:#16324f;font-size:14px;font-weight:bold;}
+          .its{fill:#23303f;font-size:12px;}
+          .lbl{fill:#5b6b7b;font-size:11px;}
+          .grp{fill:#fdf6ef;stroke:#e07a2f;stroke-width:1.4;stroke-dasharray:6 4;rx:10;}
+          .grpt{fill:#8a5a1d;font-size:12.5px;font-weight:bold;}
+          .ln{stroke:#5b6b7b;stroke-width:1.3;fill:none;}
+        </style>
+        <!-- 陆行体组 -->
+        <rect class="grp" x="20" y="30" width="395" height="180" rx="10"/>
+        <text class="grpt" x="34" y="52">陆行体（母舰 / 6 轮增程底盘）</text>
+        <rect class="bx" x="40" y="64" width="160" height="42" rx="8"/><text class="bxt" x="58" y="91">800V 碳化硅平台</text>
+        <rect class="bx" x="232" y="64" width="160" height="42" rx="8"/><text class="bxt" x="270" y="91">增程动力系统</text>
+        <rect class="bx" x="40" y="130" width="160" height="42" rx="8"/><text class="bxt" x="76" y="157">载运 / 收纳舱</text>
+        <rect class="bx" x="232" y="130" width="160" height="42" rx="8"/><text class="bxt" x="286" y="157">车辆合规体系</text>
+        <text class="lbl" x="40" y="198">道路车辆身份：按汽车工程与车辆公告路径开发（公开口径）</text>
+
+        <!-- 飞行体组 -->
+        <rect class="grp" x="445" y="30" width="395" height="180" rx="10"/>
+        <text class="grpt" x="459" y="52">飞行体 X3-F（双座 eVTOL）</text>
+        <rect class="bx" x="465" y="64" width="160" height="42" rx="8"/><text class="bxt" x="497" y="91">六桨六轴双涵道</text>
+        <rect class="bx" x="657" y="64" width="160" height="42" rx="8"/><text class="bxt" x="689" y="91">全电分布式推进</text>
+        <rect class="bx" x="465" y="130" width="160" height="42" rx="8"/><text class="bxt" x="507" y="157">自驾飞控系统</text>
+        <rect class="bx" x="657" y="130" width="160" height="42" rx="8"/><text class="bxt" x="701" y="157">适航审定对象</text>
+        <text class="lbl" x="465" y="198">航空器身份：CCAR-21 审定路径（TC 已受理、试飞中）</text>
+
+        <!-- 中间耦合 -->
+        <rect class="bx" x="330" y="245" width="200" height="52" rx="8" style="fill:#fdf6ef;stroke:#e07a2f;stroke-width:2;"/>
+        <text class="bxt" x="358" y="266" style="fill:#8a5a1d;">一键分离/组合</text>
+        <text class="lbl" x="352" y="286">约 5 分钟 · 自动流程</text>
+        <line class="ln" x1="220" y1="210" x2="390" y2="245" marker-end="url(#arr)"/>
+        <line class="ln" x1="640" y1="210" x2="470" y2="245" marker-end="url(#arr)"/>
+        <rect class="bx" x="330" y="330" width="200" height="46" rx="8"/><text class="bxt" x="366" y="350">能量补给关系</text><text class="lbl" x="346" y="368">满油满电 → 最多 6 次飞行</text>
+        <line class="ln" x1="430" y1="297" x2="430" y2="330" marker-end="url(#arr)"/>
+
+        <!-- 运行环境 -->
+        <rect class="grp" x="20" y="330" width="285" height="120" rx="10"/>
+        <text class="grpt" x="34" y="352">运行体系（营地模式）</text>
+        <text class="its" x="34" y="374">· 飞行营地 / 飞行港（规划 200+ 家）</text>
+        <text class="its" x="34" y="394">· 培训基地与资质培训</text>
+        <text class="its" x="34" y="414">· 低空空域与运行许可</text>
+        <text class="its" x="34" y="434">· 保险 / 应急 / 维护周转</text>
+
+        <rect class="grp" x="555" y="330" width="285" height="120" rx="10"/>
+        <text class="grpt" x="569" y="352">外部约束（双重监管）</text>
+        <text class="its" x="569" y="374">· 道路法规：陆行体车辆身份</text>
+        <text class="its" x="569" y="394">· 航空法规：飞行体 TC/PC/AC</text>
+        <text class="its" x="569" y="414">· 空域管理：低空飞行审批</text>
+        <text class="its" x="569" y="434">· 噪声 / 社区接受度</text>
+
+        <line class="ln" x1="160" y1="330" x2="330" y2="366" marker-end="url(#arr)"/>
+        <line class="ln" x1="700" y1="330" x2="530" y2="366" marker-end="url(#arr)"/>
+      </svg>
+      <div class="cap">图 1。陆地航母系统架构（本文根据公开信息重构）。分体式构型的核心价值：把"道路合法性"与"航空器适航性"两条监管路径拆开，再用母舰的能源体系支撑飞行体的多循环作业。虚线为外部约束域；未公开的飞控拓扑、电池规格与安全裕度不在此图中臆测。</div>
+    </figure>
+
+    <h3>4.1 分布式电推进与六桨六轴双涵道</h3>
+    <p>飞行体 X3-F 采用六桨六轴双涵道构型<sup class="cite"><a href="#ref2">[2]</a></sup>：旋翼分布于两根涵道支撑梁上，涵道结构可约束旋翼滑流、降低对地面人员与物体的直接暴露，并在坠撞场景中提供旋翼防护。与裸桨多旋翼相比，涵道化是"有人近距离操作"场景下的重要安全设计选择。但必须指出：<b>单桨失效后的容差能力、电机与电控的冗余等级、电池热失控防护策略均未在公开材料中完整披露</b>，这些恰是从"演示可控"走向"载人适航"的评审重点。</p>
+    <p>相比之下，前代 X2 采用无涵道的八旋翼布局（公开影像计数），其安全叙事依赖"多旋翼冗余+全碳纤维轻量化"；而规划中的 A868 则进一步切换到六旋翼全倾转固定翼构型<sup class="cite"><a href="#ref16">[16]</a></sup>——旋翼从"全部产生升力"变为"巡航时转为拉力"，用固定翼机翼承担巡航升力，把续航从"几十分钟量级"推到"500 公里量级"。这条构型演进线（多旋翼 → 分体式多旋翼 → 倾转旋翼）本质是<b>用气动构型换取能量效率</b>的工程路线图。</p>
+
+    <h3>4.2 母舰：800V 增程底盘作为"移动能源车"</h3>
+    <p>陆行体是小鹏汇天方案中最容易被低估的部分。800V 碳化硅高压平台与增程系统的组合，使陆行体具备 1000 km 级综合续驶与对飞行体的补给能力<sup class="cite"><a href="#ref2">[2]</a></sup>。工程上，这意味着母舰不只是"运输托架"，而是一台<b>自带补能站与整备台的可移动地勤系统</b>：飞行体不需要依赖固定充电桩与机库，就能在营地之间转移。这把 eVTOL 最痛的两项地面基础设施需求（充电、机库）内化到了车上，是"分体式"类别真正的差异化。</p>
+    <p>代价同样是结构性的：飞行体每次飞行后需要经母舰再补能，公开口径为"满油满电最多 6 次飞行"<sup class="cite"><a href="#ref2">[2]</a></sup>——即<b>飞行节拍被增程器发电功率与电池充电功率共同限制</b>。当营地期望一天多架次循环运营时，6 次/满补给的上限就是单位资产的日产能上限。对该数字的公开披露尚无更细的功率与时长口径（未公开充电功率、单次飞行时长假设），应视为"量级信号"而非运行规格。</p>
+
+    <h3>4.3 自动驾驶与飞行控制</h3>
+    <p>珠海航展公开飞行中，飞行体全程采用自动驾驶完成四个科目<sup class="cite"><a href="#ref4">[4]</a></sup>；X2 也具备自主路径规划、无死角环境感知、自助返航降落与百公里双向实时通信能力<sup class="cite"><a href="#ref7">[7]</a></sup>。从系统安全角度，值得区分三层能力：<b>（1）预设航线与姿态控制</b>——已被公开演示；<b>（2）扰动鲁棒与失效重构</b>——抗风包线、单桨/单电机失效后的控制重构，公开证据不足；<b>（3）运行级自治</b>——与空域管理、气象决策、多机调度协同，属于营地运营体系能力。第（2）（3）层正是审定试飞阶段需要补齐的证据。</p>
+
+    <div class="note">
+      <b>技术评价小结：</b>官方与第三方证据支持的判断是——小鹏汇天已充分演示"分体式构型的机械化与自动化可行性"（5 分钟分离组合、自动科目飞行、批量试产与电推进单元量产），但<b>载人适航所需的失效安全证据链（推力/电源冗余、坠撞生存性、电池热失控、持续适航）尚未完整公开</b>。制造能力证据强于审定证据，是当前阶段的基本格局。
+    </div>
+  </section>
+
+  <!-- ==================== 05 物理边界 ==================== -->
+  <section class="chapter" id="flight">
+    <h2 class="serif">05 多旋翼电推进的物理边界</h2>
+    <p class="sub">The Physical Boundary of Multirotor Electric Propulsion</p>
+    <p>多旋翼 eVTOL 的可用性受一组冷峻的物理关系约束：悬停状态下旋翼不做有用功（不产生位移），全部功率用于平衡重力；而功率需求随起飞重量的 3/2 次方增长（动量理论量级）。这意味着双座全电平台在给定电池能量密度下，续航被锁定在"几十分钟"量级——这不是企业能力问题，而是物理问题。</p>
+
+    <div class="formula">
+      悬停诱导功率（动量理论）：P<sub>i</sub> ≈ T<sup>3/2</sup> / √(2ρA)，其中 T = mg，ρ 为空气密度，A 为等效桨盘面积；续航时间 Δt ≈ E<sub>可</sub> / P<sub>悬</sub>。
+    </div>
+
+    <p>以 X2 为例做教学量级估算（<b>本文估算，非官方数据</b>）：最大起飞重量 560 kg 对应需用推力约 5.5 kN；按八旋翼等效桨盘总面积 6—8 m²、海平面标准大气（ρ=1.225 kg/m³）估计，理想诱导功率约 75—95 kW，叠加型阻与实际效率后悬停电功率约 90—130 kW。35 分钟续航（<a href="#ref7">[7]</a>）对应可用电能约 55—75 kWh 量级——即一辆高配长续航电动车的电池包只够飞半小时，且放电倍率远高于车用场景。这解释了三点产品行为：<b>（1）X2 的 1000 m 以下设计高度与 130 km/h 速度上限</b>（功率预算不允许更高更快）；<b>（2）陆地航母用增程母舰绕开单机能量墙</b>（6 次飞行 = 增程补能逻辑）；<b>（3）A868 必须换倾转固定翼构型</b>（巡航升力由机翼承担，悬停功率只在小时间占比出现）。</p>
+
+    <p>同样值得强调的还有运营节拍物理：假设营地场景要求单机日循环多架次，则制约链条是<b>电池充电功率 → 增程发电功率 → 飞行循环间隔 → 日架次 → 营地收入上限</b>。母舰"6 次/满补给"的公开口径，把这条链条的首环上限直接钉死在个位数。这意味着在可见的电池技术代际内，分体式产品的商业模型更像"低频高端体验"，而非高频通勤运力。</p>
+
+    <div class="tblwrap">
+    <table class="data">
+      <tr><th>能力层级</th><th>定义</th><th>2026.11 公开证据</th><th>判定</th></tr>
+      <tr><td><b>L1 特许/演示飞行</b></td><td>特许条件下完成无人/载人演示飞行与科目</td><td>X2 迪拜首飞（2022.10）、陆地航母珠海航展公开飞行（2024.11）、X3-F 载人试飞（2024.10）<sup class="cite"><a href="#ref6">[6]</a></sup><sup class="cite"><a href="#ref4">[4]</a></sup><sup class="cite"><a href="#ref5">[5]</a></sup></td><td class="y">已演示</td></tr>
+      <tr><td><b>L2 审定级验证</b></td><td>审定试飞覆盖包线、扰动、单点失效与重复性</td><td>X3-F 处审定试飞阶段；公开材料未见系统性失效试验矩阵<sup class="cite"><a href="#ref16">[16]</a></sup></td><td class="m">进行中</td></tr>
+      <tr><td><b>L3 取证交付</b></td><td>取得 TC/PC，合法量产并交付用户</td><td>TC 2024.3 受理、PC 2025.5 受理；尚未取证；飞行器已向阿联酋交付（交付≠运营）<sup class="cite"><a href="#ref14">[14]</a></sup><sup class="cite"><a href="#ref2">[2]</a></sup></td><td class="m">临界推进</td></tr>
+      <tr><td><b>L4 常态化商业运营</b></td><td>受监管区域内持续载人商业运行（航线/营地网络化）</td><td>全球范围内仅亿航 EH216-S 完成"四证"闭环<sup class="cite"><a href="#ref19">[19]</a></sup><sup class="cite"><a href="#ref20">[20]</a></sup>；小鹏汇天尚无运营合格证证据</td><td class="n">未证明</td></tr>
+    </table>
+    </div>
+    <p>这四层判定是本文所有"可行性"结论的度量衡：技术可行性应以 L1—L2 证据为准，市场可行性应以 L3—L4 缺口为约束。</p>
+  </section>
+
+  <!-- ==================== 06 安全与适航 ==================== -->
+  <section class="chapter" id="safety">
+    <h2 class="serif">06 安全、适航与监管路径</h2>
+    <p class="sub">Safety, Airworthiness, and the Regulatory Path</p>
+    <p>分体式构型让小鹏汇天同时面对两套监管体系：<b>陆行体走道路车辆法规，飞行体走民用航空适航体系</b>。中国民航局对 eVTOL 的审定框架沿用 CCAR-21《民用航空产品和零部件合格审定规定》体系（X2 的特许飞行证即依据该规定颁发<sup class="cite"><a href="#ref1">[1]</a></sup>），完整取证链条为"型号合格证（TC）→ 生产许可证（PC）→ 单机适航证（AC）→ 运营合格证（OC）"。</p>
+
+    <div class="tblwrap">
+    <table class="data">
+      <tr><th>适航环节</th><th>小鹏汇天（X3-F）</th><th>参照：亿航 EH216-S</th><th>参照：Joby S4（FAA）</th></tr>
+      <tr><td>特许/试验飞行</td><td class="y">完成（X2 迪拜 2022、国内 2023；X3-F 载人试飞 2024.10）</td><td class="y">完成</td><td class="y">完成</td></tr>
+      <tr><td>型号合格证（TC）</td><td class="m">2024.3 受理，审定试飞中（2026.10 尚未取得）<sup class="cite"><a href="#ref14">[14]</a></sup><sup class="cite"><a href="#ref16">[16]</a></sup></td><td class="y">2023.10 取得（全球首张无人驾驶载人 eVTOL TC）<sup class="cite"><a href="#ref17">[17]</a></sup></td><td class="m">FAA 五阶段认证已完成前三阶段，TIA 试飞预计 2027 上半年<sup class="cite"><a href="#ref20">[20]</a></sup><sup class="cite"><a href="#ref25">[25]</a></sup></td></tr>
+      <tr><td>生产许可证（PC）</td><td class="m">2025.5 受理<sup class="cite"><a href="#ref14">[14]</a></sup></td><td class="y">2024.4 取得<sup class="cite"><a href="#ref17">[17]</a></sup></td><td class="n">未取得</td></tr>
+      <tr><td>单机适航证（AC）</td><td class="n">未见证据</td><td class="y">已取得（"适航四证"）<sup class="cite"><a href="#ref19">[19]</a></sup></td><td class="n">未取得</td></tr>
+      <tr><td>运营合格证（OC）</td><td class="n">未见证据</td><td class="y">已取得（载人观光运营）<sup class="cite"><a href="#ref19">[19]</a></sup></td><td class="n">迪拜 GCAA 运营证截至 2026.11 尚未获批<sup class="cite"><a href="#ref20">[20]</a></sup></td></tr>
+    </table>
+    </div>
+
+    <p>这张表揭示一个容易被舆论忽略的事实：<b>全球范围内，截至 2026 年 11 月真正走完载人 eVTOL 合法商业运营全链条（四证）的只有中国亿航 EH216-S 一家</b><sup class="cite"><a href="#ref20">[20]</a></sup>。小鹏汇天的 X3-F 处于"制造先行、审定跟进"的位置——产能、订单、试产下线均已就位，但 TC 完成之前，规模化交付与运营在法律上仍未闭环。何小鹏"年内量产交付"的品牌日承诺<sup class="cite"><a href="#ref32">[32]</a></sup>与审定进度之间存在真实的时间张力，这本身是重要的调研发现而非批评。</p>
+
+    <h3>6.1 中国低空监管的制度环境</h3>
+    <p>政策端的推进速度显著快于单机取证：2023 年 12 月中央经济工作会议将低空经济列入战略性新兴产业；2024 年"低空经济"首次写入政府工作报告<sup class="cite"><a href="#ref13">[13]</a></sup>；《无人驾驶航空器飞行管理暂行条例》自 2024 年 1 月施行，为微型/轻型/小型无人机与载人航空器划定了分级管理框架；2026 年交通运输部审议通过旋翼航空器适航三项规章，覆盖直升机与 eVTOL 从设计、制造、验证到持续适航的全生命周期管理<sup class="cite"><a href="#ref31">[31]</a></sup>。对载人 eVTOL 而言，法规体系正在从"管空域、管飞行"下沉到"管装备、管适航"——这对标准化制造能力强的企业（如具备汽车供应链基因的小鹏汇天）是长期利好。</p>
+
+    <h3>6.2 场景安全与运营安全</h3>
+    <p>陆地航母的安全叙事有一个独特优势：<b>它的初始商业场景（飞行营地）天然把人机交互限定在受控环境</b>——封闭场地、准入管理、训练后的用户、低密度空域，这与城市上空的第三方地面风险完全不同量级。营地模式实质上是用"场景选择"替代"全环境验证"来管理安全不确定性。反之，一旦未来向"用户自驾飞行、跨区转场、城郊通勤"扩张，风险暴露将从"自愿参与者的知情风险"跳变为"非自愿第三方的公共风险"，监管与保险的要求都会上一个台阶。</p>
+    <p>在系统性风险域上，分体式方案需要同时管理：旋翼/电机/电控失效冗余、电池热失控与充电安全、分离组合机构的人为差错、气象边界（风、能见度、温度）、空域冲突，以及陆行体增程系统的道路安全。公开材料尚未提供这些风险域的失效模式与验证矩阵，本文按证据缺口处理，不作臆测。</p>
+
+    <div class="note">
+      <b>小结：</b>适航不是末端测试，而是架构级约束。X3-F 的 TC 完成时间，是本案例中比任何产品参数都更关键的单一变量——它同时决定交付合法性、保险可保性、营地合规运营与 IPO 叙事的兑现节奏。
+    </div>
+  </section>
+
+  <!-- ==================== 07 应用场景 ==================== -->
+  <section class="chapter" id="scenarios">
+    <h2 class="serif">07 应用场景：技术适配、监管难度与支付意愿是三件事</h2>
+    <p class="sub">Application Scenarios: Technical Fit, Regulatory Burden, and Willingness to Pay</p>
+    <p>小鹏汇天对自身场景的排序非常清晰：近期做飞行营地体验、中期 3—5 年推城际飞行器、远期做陆空一体"端到端"立体交通<sup class="cite"><a href="#ref26">[26]</a></sup>。本文按同一框架对六类候选场景做定性评估：</p>
+
+    <div class="tblwrap">
+    <table class="data">
+      <tr><th>场景</th><th>技术适配</th><th>监管难度</th><th>支付意愿</th><th>综合判断</th></tr>
+      <tr><td>飞行营地 / 个人体验</td><td class="y">高（短航线、受控空域、母舰补能闭环）</td><td class="m">中（营地审批、特定空域、培训资质）</td><td class="y">高（200 万元级尝鲜客群+营地采购）</td><td><b>近期最现实</b>，规划 200+ 营地承接<sup class="cite"><a href="#ref26">[26]</a></sup></td></tr>
+      <tr><td>文旅观光（景区接驳/观光）</td><td class="m">较高（低空慢飞与多旋翼特性匹配）</td><td class="m">中（参照亿航观光运营模式）</td><td class="m">较高（单次客单价受限）</td><td>情境依赖，可与营地模式融合</td></tr>
+      <tr><td>应急救援 / 医疗</td><td class="n">低（35 分钟级续航、双座、无任务载荷体系）</td><td class="n">高（全天候、航路、医疗适航附加要求）</td><td class="m">机构支付高</td><td class="n">不适配（X2 时代的宣传场景，非陆地航母主打）</td></tr>
+      <tr><td>物流配送</td><td class="n">低（有人双座平台做物流经济性差）</td><td class="m">中</td><td class="m">中</td><td class="n">不适配（该任务已被专业货运无人机承接）</td></tr>
+      <tr><td>城市通勤 / 空中的士</td><td class="n">低（续航、噪声、起降密度均不匹配）</td><td class="n">极高（城市空域+OC 运营+第三方风险）</td><td class="m">中</td><td class="n">不可行（此为 Joby/亿航的赛道）</td></tr>
+      <tr><td>城际商务（A868 远期）</td><td class="m">倾转固定翼构型正为此设计</td><td class="n">高（尚无 TC 受理）</td><td class="y">高</td><td>3—5 年期选项，技术路线正确但证据早期<sup class="cite"><a href="#ref16">[16]</a></sup></td></tr>
+    </table>
+    </div>
+
+    <p>这个矩阵与参考案例（Tesla Flying Roadster）最有趣的镜像关系在于：Roadster 的最优场景是"受控场地表演"，靠品牌冲击力变现；陆地航母的最优场景是"受控营地体验"，靠<b>设备销售+营地网络</b>变现。两者都回避了城市通勤这一传播声量最大、工程与监管难度也最大的场景。区别在于：Roadster 的冷气推力器本质上不适合任何运输任务，而陆地航母的分体式多旋翼在"短航线、低密度空域"内具备真实的运输能力——只是这种能力当前的变现单位是"体验架次"而非"通勤人公里"。</p>
+    <p>营地模式的经济学本质值得单独强调：营地同时销售<b>体验（对终端用户）、培训（飞行资质）与服务（整备、保险、救援）</b>，是"低空体验的线下门店网络"。小鹏汇天 2026 年内全国布局超 200 家飞行营地的计划<sup class="cite"><a href="#ref2">[2]</a></sup>，规模上对标的是早期滑雪场/赛车场的运营逻辑，而不是航空公司航线网络。判断其可行性时应使用"单营地盈亏平衡模型"（设备折旧+场地+人力 vs 架次×客单价），而非"万亿低空市场规模"。</p>
+  </section>
+
+  <!-- ==================== 08 市场可行性 ==================== -->
+  <section class="chapter" id="market">
+    <h2 class="serif">08 市场可行性：订单、政策与可服务市场</h2>
+    <p class="sub">Market Feasibility: Orders, Policy Tailwinds, and the Addressable Market</p>
+    <p>先给宏观背景：2025 年中国低空经济市场规模约 1.5 万亿元，相关企业新增注册量同比增长 162.36%，2025 上半年行业融资近 100 起、超 75 亿元，2026 年被称为"万亿赛道规模化元年"<sup class="cite"><a href="#ref12">[12]</a></sup><sup class="cite"><a href="#ref9">[9]</a></sup>。<b>但本文严格拒绝把宏观口径直接折算为单产品市场</b>：该口径包含无人机、通航、基础设施与各类服务，"陆地航母"作为 200 万元级的双座体验设备，其可服务市场只能用更窄的漏斗估计。</p>
+
+    <h3>8.1 需求漏斗：从订单到收入</h3>
+    <ul class="plain">
+      <li><b>第一层 需求信号：</b>7000+ 台订单（截至 2026.4）<sup class="cite"><a href="#ref2">[2]</a></sup>。订单含个人预订与营地/运营方采购（后者有明确报道口径<sup class="cite"><a href="#ref15">[15]</a></sup>），且公开材料未披露定金结构、退款条款与交付顺位，应记为"需求信号+渠道储备"，不等于可确认收入。</li>
+      <li><b>第二层 合法交付：</b>取决于 X3-F 的 TC/AC 完成时点。母公司口径"年内量产交付"<sup class="cite"><a href="#ref32">[32]</a></sup>，飞行器已向阿联酋交付（2026.10.20）<sup class="cite"><a href="#ref2">[2]</a></sup>，但面向个人的规模化合法交付仍以取证为前提。</li>
+      <li><b>第三层 运营利用率：</b>单机 6 次/满补给的循环上限 + 营地密度（200 家规划）共同决定"体验服务"总供给；当前无公开利用率数据。</li>
+      <li><b>第四层 盈利：</b>取决于售价结构（≤200 万）、制造成本（未公开）、营地体系折旧与保险成本。IPO 招股材料落地前，任何盈利判断均为臆测。</li>
+    </ul>
+
+    <h3>8.2 教学用敏感性分析</h3>
+    <div class="tblwrap">
+    <table class="data">
+      <tr><th>情景</th><th>假设年交付量</th><th>假设均价</th><th>年收入量级</th><th>成立条件</th></tr>
+      <tr><td>保守</td><td>300 台</td><td>180 万元</td><td>约 5.4 亿元</td><td>TC 延至 2027，交付以营地示范机为主</td></tr>
+      <tr><td>基准</td><td>1000 台</td><td>195 万元</td><td>约 19.5 亿元</td><td>2026 内取得 TC，个人+营地各半</td></tr>
+      <tr><td>积极</td><td>2000 台</td><td>200 万元</td><td>约 40 亿元</td><td>取证顺利、营地网络同步落地、海外交付放量</td></tr>
+    </table>
+    </div>
+    <p><b>表 8 说明：</b>价格与数量均为本文教学假设，非小鹏汇天披露；收入仅"价格×交付量"粗算，未扣税、渠道、保修、事故与召回准备。量级判断的意义在于：即便积极情景，"陆地航母"硬件收入也是几十亿元量级——支撑一家高估值公司的核心叙事，但远小于城市空中交通（UAM）运营商的长期想象空间。</p>
+
+    <h3>8.3 资本与估值视角</h3>
+    <p>小鹏汇天累计融资超 7.5 亿美元（A 轮超 5 亿美元 + B 轮 2.5 亿美元）<sup class="cite"><a href="#ref9">[9]</a></sup>，2026 年 1 月被曝聘摩根大通与摩根士丹利筹备港股 IPO<sup class="cite"><a href="#ref10">[10]</a></sup>。媒体报道的估值讨论（110 亿元级独角兽口径<sup class="cite"><a href="#ref11">[11]</a></sup>）隐含市场对其定价远高于硬件收入量级——溢价来自"低空经济第一梯队"的稀缺性、双产品线选择权（体验+城际）与制造能力证据。这种"政策叙事+稀缺标的"的估值结构，也意味着其市值对<b>取证进度与首起安全事件</b>两类新闻高度敏感。</p>
+    <p>替代品视角同样重要：200 万元预算的替代选择包括超豪华汽车、轻型直升机执照+租机、海外 eVTOL 体验旅行等。陆地航母的差异化竞争力集中在"自己拥有的陆空组合体"这一身份价值与营地社交场景；若用户要的只是"飞行体验"，按次付费的亿航式观光服务在单次成本上大概率占优。<b>卖给"拥有者"还是卖给"体验者"，是市场分析中必须分开回答的两个问题。</b></p>
+
+    <div class="note">
+      <b>市场结论分级：</b>（1）订单与舆论关注度——已验证；（2）限量高价交付——条件推进中（TC 为闸门）；（3）营地体验网络——商业模式成立待利用率验证；（4）大众通勤市场——不支持，亦非本产品目标；（5）城际商务——A868 是正确方向但证据尚早期。宏观"万亿低空"与单产品收入之间，隔着上述四级漏斗。
+    </div>
+  </section>
+
+  <!-- ==================== 09 竞品比较 ==================== -->
+  <section class="chapter" id="comparison">
+    <h2 class="serif">09 与 eVTOL 和飞行汽车竞品的横向比较</h2>
+    <p class="sub">Comparison with eVTOL and Flying-Car Competitors</p>
+    <p>横向比较的关键不是"谁飞得更好"，而是<b>每家如何闭环自己的验证与变现路径</b>。下表按"产品类别—验证路径—核心约束"组织：</p>
+
+    <div class="tblwrap">
+    <table class="data">
+      <tr><th>产品/公司</th><th>类别与构型</th><th>验证路径（2026.11）</th><th>主要优势</th><th>主要约束</th></tr>
+      <tr>
+        <td><b>小鹏汇天 陆地航母</b></td>
+        <td>分体式飞行汽车（陆行母舰+六桨六轴双涵道飞行体）</td>
+        <td>TC/PC 受理中，审定试飞；试产下线；订单 7000+；飞行器已出口交付阿联酋<sup class="cite"><a href="#ref14">[14]</a></sup><sup class="cite"><a href="#ref2">[2]</a></sup></td>
+        <td>制造与供应链（汽车基因）、营地场景闭环、个人"拥有"叙事</td>
+        <td>TC 未完成；续航/架次受限；场景依赖营地网络</td>
+      </tr>
+      <tr>
+        <td><b>亿航智能 EH216-S</b></td>
+        <td>无人驾驶载人多旋翼 eVTOL（双座，30 km 航程，130 km/h）<sup class="cite"><a href="#ref18">[18]</a></sup></td>
+        <td class="y">全球唯一"适航四证"齐全；23 国 10 万+安全架次<sup class="cite"><a href="#ref19">[19]</a></sup></td>
+        <td>运营合规闭环最早、按次服务模式已跑通</td>
+        <td>航程短、单机经济性弱；2026Q2 营收仅 7790 万元，量级尚小<sup class="cite"><a href="#ref19">[19]</a></sup></td>
+      </tr>
+      <tr>
+        <td><b>Joby S4</b></td>
+        <td>倾转旋翼 eVTOL（4 客座，160 km 航程，320 km/h）<sup class="cite"><a href="#ref21">[21]</a></sup></td>
+        <td>FAA 五阶段已完成前三；量产级测试机 2026.3 首飞；TIA 预计 2027H1<sup class="cite"><a href="#ref25">[25]</a></sup><sup class="cite"><a href="#ref20">[20]</a></sup></td>
+        <td>航程/速度/噪声设计；迪拜六年独家协议与首个机场 vertiport+GEACS 充电<sup class="cite"><a href="#ref22">[22]</a></sup><sup class="cite"><a href="#ref23">[23]</a></sup></td>
+        <td>取证未完；阿联酋运营证截至 2026.11 未批；美国商业化在 2027 之后</td>
+      </tr>
+      <tr>
+        <td><b>Archer Midnight</b></td>
+        <td>倾转旋翼 eVTOL（五座）</td>
+        <td>入选 FAA eIPP 试点（8 项之一），2026 夏起全美 26 州真实运营测试<sup class="cite"><a href="#ref24">[24]</a></sup></td>
+        <td>与车企级制造（Stellantis）绑定、阿联酋 launch 计划</td>
+        <td>取证与空客/波音级审定成本高；起降场依赖</td>
+      </tr>
+      <tr>
+        <td><b>Vertical VX4</b></td>
+        <td>倾转旋翼 eVTOL</td>
+        <td>2026.4 完成关键监管框架下载人过渡飞行<sup class="cite"><a href="#ref35">[35]</a></sup></td>
+        <td>欧洲 EASA 路径推进中</td>
+        <td>资本消耗大、尚未进入取证后期</td>
+      </tr>
+      <tr>
+        <td><b>国内同行</b>：沃飞长空 AE200 / 峰飞 V2000CG / 华羽先翔</td>
+        <td>倾转 eVTOL / 载货 eVTOL / 倾转验证</td>
+        <td>华羽先翔先于小鹏完成倾转过渡飞行<sup class="cite"><a href="#ref16">[16]</a></sup>；峰飞以载货取证切入</td>
+        <td>中国审定环境红利、细分场景切入</td>
+        <td>资本与产能规模小于头部两家</td>
+      </tr>
+      <tr>
+        <td><b>（参考案例）Tesla Roadster Rocket</b></td>
+        <td>道路车+冷气推力器（短时脉冲）</td>
+        <td>有限飞行演示（2026.10）；无适航路径<sup class="cite"><a href="#ref33">[33]</a></sup></td>
+        <td>品牌与瞬时动态性能</td>
+        <td>无运输能力；双重监管均未闭环</td>
+      </tr>
+    </table>
+    </div>
+
+    <p>按"出发逻辑"给这三条路线画像：<b>亿航从"运营许可"出发</b>（先取证、再卖服务），单次体验服务已合法可售但规模化营收尚小；<b>Joby/Archer 从"航空器认证"出发</b>（以航司级安全等级换城市场景通行权），取证最重、时点最晚、场景想象最大；<b>小鹏汇天从"制造+场景"出发</b>（汽车供应链造得出+营地场景用得上），商业上最早卖得出、但载人合法性闸门仍在最后冲刺。三者共享分布式电推进、高功率电池与飞控软件这些底层技术，但<b>产品逻辑、资本结构与监管风险的形状完全不同</b>。</p>
+    <p>用 NASA UAM 成熟度式框架评价小鹏汇天：它在"车辆动态能力""制造规模化""供应链"维度成熟度较高；在"审定证据""运营网络""社区接受（噪声）"维度刚开始积累；在"城市空域整合"维度尚未进入。相比亿航的"单点取证领先"，小鹏汇天是"制造与场景网络领先、审定跟进"的差异化身位。</p>
+  </section>
+
+  <!-- ==================== 10 工程化路线 ==================== -->
+  <section class="chapter" id="roadmap">
+    <h2 class="serif">10 从订单走向运营：Go/No-Go 判据</h2>
+    <p class="sub">From Orders to Operations: Go/No-Go Criteria</p>
+    <p>对这样一家制造先行、审定跟进、场景网络化的企业，未来 24 个月的工程与商业验证应拆成四个可观察的门槛。任何一个门槛出现负向证据，都应下调对其商业化节奏的判断：</p>
+
+    <div class="gates">
+      <div class="gate">
+        <span class="g-num">Gate 1</span>
+        <div class="g-title">取证闭环</div>
+        X3-F 取得 TC→PC→AC 的实质性进展；审定试飞公开覆盖包线、扰动与失效科目。观察点：民航局颁证公告。
+      </div>
+      <div class="gate">
+        <span class="g-num">Gate 2</span>
+        <div class="g-title">量产一致性</div>
+        黄埔工厂节拍（30 分钟/台）与电推进单元产量（已 1000 套）转化为稳定质量数据：下线合格率、早期故障率、批次一致性。观察点：交付量与召回/服务通告记录。
+      </div>
+      <div class="gate">
+        <span class="g-num">Gate 3</span>
+        <div class="g-title">营地运营网络</div>
+        200+ 飞行营地实际落地数量、单营地盈亏、培训合格用户数。观察点：营地开放数与体验架次披露。
+      </div>
+      <div class="gate">
+        <span class="g-num">Gate 4</span>
+        <div class="g-title">商业与资本闭环</div>
+        个人交付启动、海外（阿联酋等）运营合法性、IPO 材料中的收入结构与毛利证据。观察点：招股书披露。
+      </div>
+    </div>
+
+    <p>工程侧的安全案例骨架应至少包含：任务与运行环境定义（营地空域）、系统边界、危险清单（推力/电源失效、分离组合差错、电池热事件、气象边界）、风险接受原则、关键安全需求（禁止非授权起飞、失效后可控降落、补能互锁）、独立验证方法与残余风险说明。其中<b>坠撞生存性与电池热失控防护</b>是载人 eVTOL 审定中代价最高、最难后期补加的两项，值得在架构层面前置。</p>
+    <p>运营扩张的合理顺序：先固定场地低频体验 → 营地网络化+培训体系 → 区域转场飞行（依托母舰机动性）→ 最后才是任何形式的常态化载人航线。每一级扩张都要求噪声、净空、应急、保险与社区沟通的重新评估。这一"运营先行、网络后置"的路径，与行业"单机取证先行"的路径并行，互为镜像。</p>
+  </section>
+
+  <!-- ==================== 11 课程延伸 ==================== -->
+  <section class="chapter" id="teaching">
+    <h2 class="serif">11 课程延伸：把本案例转化为可复用的研究方法</h2>
+    <p class="sub">Teaching Notes: Turning the Case into Reusable Research Method</p>
+    <p><b>其一，"订单 → 交付 → 运营 → 盈利"四级漏斗是比市场规模更有力的分析工具。</b>7000 台订单在第一层；TC 完成前，第二层永远有一个法律闸门；营地利用率决定第三层；而第四层只有 IPO 材料能给出真实证据。把任何一层的数据当成下一层的证据，都是分析失误。</p>
+    <p><b>其二，构型选择即场景选择。</b>多旋翼把航程锁死在几十公里内，因此天然选择营地/体验场景；倾转固定翼把续航推到数百公里，因此面向城际；分体式把补能与道路合法性外包给母舰，因此选择"拥有者+营地"而非"运营商+航线"。学生做产品调研时，应练习从构型参数反推商业模型，而不是被宣传语牵引。</p>
+    <p><b>其三，监管是设计变量而非审批流程。</b>分体式架构把车辆法规与航空法规拆开，用"结构复杂度"换"监管并行度"；营地模式用"场景受控"换"验证范围收窄"。本案例展示的这种"架构—场景—监管"联合设计，是低空装备产业区别于传统汽车产业的核心工程经济学。</p>
+    <p><b>其四，与参考案例的对照练习。</b>Tesla Roadster Rocket（案例 01）用航天冷气推力器把"飞行"压缩成数秒级姿态表演，产品类别是"极端动态性能"；陆地航母用汽车级增程底盘+多旋翼把"飞行"拉长为分钟级可循环体验，产品类别是"个人低空拥有"。前者不进入任何运输市场也能成立（品牌价值），后者必须进入运营才能成立（资产回报）。判断一家飞行汽车公司，先判断它的"飞行"在时间轴上的长度和合法化深度。</p>
+    <p><b>证据表纪律</b>：本报告所有关键数字均标注来源级别（官方披露/媒体报道/本文估算）与日期锚点。传播声量越大的数字（订单、产能、万亿市场），越需要回到证据表核对原始出处与口径。</p>
+  </section>
+
+  <!-- ==================== 参考文献 ==================== -->
+  <section class="chapter" id="references">
+    <h2 class="serif">参考文献</h2>
+    <p class="sub">References</p>
+    <ol class="refs">
+      <li id="ref1">小鹏互联网汽车（小鹏汇天官方新闻）：《小鹏汇天旅航者X2成功获颁特许飞行证》，2023-01-30。<span class="src">xiaopeng.com</span> <a href="https://www.xiaopeng.com/news/company_news/4775.html" target="_blank" rel="noopener">链接</a></li>
+      <li id="ref2">百度百科：《小鹏飞行汽车》（订单 7000+、2025.11.3 试产下线、2026 年内 200 家飞行营地、2026.10.20 交付阿联酋），更新 2026-11。 <a href="https://baike.baidu.com/item/小鹏飞行汽车/65081207" target="_blank" rel="noopener">链接</a></li>
+      <li id="ref3">百度百科：《广东汇天航空航天科技有限公司》（沿革、X2 特许飞行证、飞越黄河、航姿基准系统适航受理），更新 2026-11。 <a href="https://baike.baidu.com/item/广东汇天航空航天科技有限公司/56237159" target="_blank" rel="noopener">链接</a></li>
+      <li id="ref4">澎湃新闻：《小鹏汇天"陆地航母"珠海航展完成首飞 预计2026年量产》，2024-11-14。 <a href="https://m.thepaper.cn/newsDetail_forward_29345029" target="_blank" rel="noopener">链接</a></li>
+      <li id="ref5">搜狐网：《小鹏汇天陆地航母宣布完成载人首飞：2024年底启动预售，售价不超200万》，2024-10-23。 <a href="http://mt.sohu.com/a/819352791_114835" target="_blank" rel="noopener">链接</a></li>
+      <li id="ref6">人民网：《国产"飞行汽车"在迪拜全球首飞》，2022-10-11。 <a href="https://world.people.com.cn/n1/2022/1011/c1002-32542914.html" target="_blank" rel="noopener">链接</a></li>
+      <li id="ref7">游民星空（转载官方口径）：《国产小鹏汇天飞行汽车海外首飞成功》（X2 第五代、最大起飞 560 kg、裸机 360 kg、35 分钟、130 km/h、百公里双向通信），2022-10-11。 <a href="https://www.gamersky.com/Item/1525975.aspx" target="_blank" rel="noopener">链接</a></li>
+      <li id="ref8">中国民航网：《小鹏汇天飞行汽车X2在迪拜完成海外首次公开飞行》，2023-10-31。 <a href="http://www.caacnews.com.cn/special/2023nzt/7762/2021thfzdhlm6/202310/t20231031_1371801.html" target="_blank" rel="noopener">链接</a></li>
+      <li id="ref9">东方财富网：《小鹏汇天2.5亿美元B轮融资落地，上半年近100起融资争夺万亿级低空市场》，2025-07-17。 <a href="https://finance.eastmoney.com/a/202507173459177823.html" target="_blank" rel="noopener">链接</a></li>
+      <li id="ref10">新浪网：《小鹏汇天冲击港股IPO：低空经济，迎来大突破？》，2026-01-14。 <a href="https://t.cj.sina.com.cn/articles/view/5953466483/162dab07301901itco" target="_blank" rel="noopener">链接</a></li>
+      <li id="ref11">东方财富网：《低空经济市场规模预计达1.5万亿,小鹏汇天下半年交付正赴港IPO》，2026-01-26。 <a href="https://caifuhao.eastmoney.com/news/20260126203524205325980" target="_blank" rel="noopener">链接</a></li>
+      <li id="ref12">同花顺财经网：《低空经济迈入万亿赛道规模化元年 小鹏汇天携7000台订单加速商业化落地》，2026-02-09。 <a href="https://yuanchuang.10jqka.com.cn/20260209/c674641895.shtml" target="_blank" rel="noopener">链接</a></li>
+      <li id="ref13">证券时报网：《竞逐万亿细分赛道,2025年低空经济能否"起飞"?》（中央经济工作会议与政府工作报告口径），2024-12-30。 <a href="https://www.stcn.com/article/detail/1472051.html" target="_blank" rel="noopener">链接</a></li>
+      <li id="ref14">新浪科技：《小鹏A868和之前的陆地航母,到底有啥不一样的地方?》（A868 六座 2.4 吨 500 km/360 km/h；X3-F TC 2024.3 受理、PC 2025.5 受理），2026-11-22。 <a href="https://cj.sina.com.cn/articles/view/9175295289/222e3e53907201sli6" target="_blank" rel="noopener">链接</a></li>
+      <li id="ref15">腾讯网：《200万元买辆车再带架飞机?小鹏"陆地航母"交付时间曝光》（TC/PC 受理、飞行港/培训基地/飞行营地布局），2026-11-06。 <a href="https://news.qq.com/rain/a/20261106A0DFRU00" target="_blank" rel="noopener">链接</a></li>
+      <li id="ref16">网易：《国产飞行汽车迈出关键一步:汇天A868飞行汽车试飞成功!》（X3-F 截至 2026.10 未取得 TC；A868 倾转试飞；华羽先翔先行完成过渡验证），2026-11-23。 <a href="https://www.163.com/dy/article/LCDI933O0541MRXQ.html" target="_blank" rel="noopener">链接</a></li>
+      <li id="ref17">东方财富网：《"空中的士"首获生产许可证 低空经济爆发还有多远》（EH216-S 全球首张 TC、2024.4 PC），2024-04。 <a href="https://wap.eastmoney.com/a/202404083036554367.html" target="_blank" rel="noopener">链接</a></li>
+      <li id="ref18">百家号：《合肥"空中的士"亮相2026年APEC东道主城市宣传片》（EH216-S 机体尺寸、30 km 航程、130 km/h、2 人），2026-11-19。 <a href="http://baijiahao.baidu.com/s?id=1882304523296145719" target="_blank" rel="noopener">链接</a></li>
+      <li id="ref19">中国财富网：《从2026中国航空产业大会看低空经济发展信心》（EH216-S"适航四证"、23 国 10 万+架次、2026Q2 营收 7790 万元），2026-11-05。 <a href="https://www.cfbond.com/14740/14740zgcfw/ejy/ghjx/4896234391.shtml" target="_blank" rel="noopener">链接</a></li>
+      <li id="ref20">scsr.cn：《11月了,全球能合法载客的 eVTOL 还是只有一台》（Joby 五阶段前三完成、TIA 2027H1、迪拜 GCAA 运营证未批），2026-11-13。 <a href="https://www.scsr.cn/archives/2270.html" target="_blank" rel="noopener">链接</a></li>
+      <li id="ref21">百度百科：《"Joby"电动空中出租车》（迪拜 2025.6.30 首飞、160 km、320 km/h），更新 2026-10。 <a href="https://baike.baidu.com/item/"Joby"电动空中出租车/66022412" target="_blank" rel="noopener">链接</a></li>
+      <li id="ref22">新浪网：《迪拜首条空中出租车服务将于2026年开通》（六年独家协议），2026-01-05。 <a href="http://finance.sina.com.cn/tech/roll/2026-01-05/doc-inhfhici2041251.shtml" target="_blank" rel="noopener">链接</a></li>
+      <li id="ref23">网易：《迪拜机场建立"世界首个"商业空中出租车垂直起降场》（GEACS 充电系统），2026-04-22。 <a href="https://www.163.com/dy/article/KR577JK205310TQZ.html" target="_blank" rel="noopener">链接</a></li>
+      <li id="ref24">网易：《今夏试飞,空中出租车要来了?》（FAA eIPP 八项目、Archer/BETA/Joby/Wisk 入选、26 州运营测试），2026-03-11。 <a href="https://www.163.com/dy/article/KNODDAC6055678BL.html" target="_blank" rel="noopener">链接</a></li>
+      <li id="ref25">百家号：《Joby量产级eVTOL首飞!空中出租车距商业化仅一步之遥》（Stage 5），2026-03-17。 <a href="https://baijiahao.baidu.com/s?id=1859902738000682215" target="_blank" rel="noopener">链接</a></li>
+      <li id="ref26">MBAChina：《EMBA 企业参访 | 走进小鹏汇天》（200+ 飞行营地规划、3—5 年 500 km/360 km/h 城际飞行器、端到端立体交通战略），2025。 <a href="https://www.mbachina.com/html/mbachina/20260412/628892.html" target="_blank" rel="noopener">链接</a></li>
+      <li id="ref27">百家号：《小鹏汇天陆地航母已发布,年底启动全球预售》（2024.9.3 首次亮相公开试飞），2024-09-04。 <a href="https://baijiahao.baidu.com/s?id=1809250993309309843" target="_blank" rel="noopener">链接</a></li>
+      <li id="ref28">百度百科：《旅航者X2》（560 kg/200 kg 载重/碳纤维/35 分钟/1000 m 以下/观光救援医疗场景），更新 2026-09。 <a href="https://baike.baidu.com/item/旅航者X2/63034706" target="_blank" rel="noopener">链接</a></li>
+      <li id="ref29">新浪财经：《小鹏汇天A868量产的话,供应链能跟得上需求吗?》（首飞→试产→量产交付约两年），2026-11-23。 <a href="https://cj.sina.com.cn/articles/view/9033411211/21a6eea8b0720bip6r" target="_blank" rel="noopener">链接</a></li>
+      <li id="ref30">凤凰网：《11天后有多少飞行器的证要到期?近期多了几个必须关注的日期》（民航局颁证动态与 AC-92-AA-2024 语境），2026-11-17。 <a href="https://mil.ifeng.com/c/8y8C5oHuzDL" target="_blank" rel="noopener">链接</a></li>
+      <li id="ref31">新浪科技：《旋翼航空器适航三项规章 大疆两难处境 翼龙-X取得出口批复…》（交通运输部旋翼航空器适航三项规章，覆盖 eVTOL 全生命周期），2026-11-23。 <a href="https://k.sina.cn/article_7879924057_1d5ae195902001u5bz.html" target="_blank" rel="noopener">链接</a></li>
+      <li id="ref32">汽车之家车家号：《快年底了,车圈大佬的狠话兑现了多少?》（何小鹏年内量产交付口径；黄埔工厂 8 月第 1000 套电推进单元；Web Summit 展示），2026-11-17。 <a href="https://chejiahao.autohome.com.cn/info/26903375" target="_blank" rel="noopener">链接</a></li>
+      <li id="ref33">张玉新：《The Flying Tesla Roadster：技术可行性、应用场景与市场可行性》，吉林大学自动驾驶安全联合实验室，证据截止 2026-11-17。（本作业的方法论参照案例） <a href="https://lab.autozyx.com/fundamentals-of-flying-vehicle-technology/tesla-flying-roadster/" target="_blank" rel="noopener">链接</a></li>
+      <li id="ref34">百度百科：《东莞市汇天科技有限公司》（2013 年创立、小鹏汇天前身），更新 2026-09。 <a href="https://baike.baidu.com/item/东莞市汇天科技有限公司/51404743" target="_blank" rel="noopener">链接</a></li>
+      <li id="ref35">百家号：《全球龙头激烈抢滩,中东何以成为eVTOL产业必争之地?》（Vertical VX4 载人过渡飞行等 2026 年全球进展），2026-05-07。 <a href="https://baijiahao.baidu.com/s?id=1864537177202360777" target="_blank" rel="noopener">链接</a></li>
+    </ol>
+    <p style="font-size:12.5px;color:var(--muted);margin-top:16px;">
+      说明：以上链接为本次调研检索时点的可访问地址；网络内容随时间更新，引用时请以发布日期与来源口径为准。另注：x.com/X 帖、行业自媒体的二手转述已尽量排除，未能定位原文的说法一律未采用。
+    </p>
+  </section>
+
+
+</div><!-- /.wrap -->
+
+<footer class="site">
+  <div class="wrap">
+    飞行汽车技术基础 · 全方位调研报告 ｜ 调研对象：小鹏汇天（XPeng Aeroht）｜ 证据截止 2026-11-25<br>
+    本页面为课程作业用途；引用数据以标注来源为准，估算均为教学用数量级判断。Hosted on GitHub Pages.
+  </div>
+</footer>
+
+</body>
+</html>
