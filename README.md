@@ -3,10 +3,10 @@ AIGC:
   ContentProducer: '001191110102MAD55U9H0F10002'
   ContentPropagator: '001191110102MAD55U9H0F10002'
   Label: '1'
-  ProduceID: '26504f28-1999-4be7-90fb-07e5264a1bb9'
-  PropagateID: '26504f28-1999-4be7-90fb-07e5264a1bb9'
-  ReservedCode1: '25d6004b-b19a-4498-9198-7a969191b1e1'
-  ReservedCode2: '25d6004b-b19a-4498-9198-7a969191b1e1'
+  ProduceID: '7571729d-fe3f-4a8a-8740-c6fa890a2833'
+  PropagateID: '7571729d-fe3f-4a8a-8740-c6fa890a2833'
+  ReservedCode1: '9cb4510e-3f67-4e05-866a-094824bb0b07'
+  ReservedCode2: '9cb4510e-3f67-4e05-866a-094824bb0b07'
 ---
 
 # 小鹏汇天"旅航者"与"陆地航母"：全方位调研报告
@@ -14,6 +14,9 @@ AIGC:
 《飞行汽车技术基础》课程作业 · 调研对象：小鹏汇天（XPeng Aeroht）——旅航者 X2、分体式飞行汽车"陆地航母"（飞行体 X3-F）与 A868。
 
 **入口文件：根目录 `index.html`**（GitHub Pages 直接可访问，无需构建）。
+
+- 在线访问：https://baabaa-sheep3.github.io/aeroht-study/
+- 作者：杨立诚（学号 15230219）
 
 ## 内容结构
 
